@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keranjang</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F6EFE7;
+            padding: 20px;
+            color: #4A3F35;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #E0D4C4;
+        }
+
+        th {
+            background: #E8D8C4;
+        }
+
+        .total {
+            text-align: right;
+            margin-top: 18px;
+            font-size: 18px;
+            padding: 12px;
+            font-weight: bold;
+            background: #E6D4C6;
+            border-radius: 10px;
+        }
+
+        .btn-area {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            border: none;
+            padding: 12px 22px;
+            color: white;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-wa:hover {
+            background: #1EB95C;
+        }
+
+        .empty {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+    </style>
+</head>
+<body>
+
+<h2>🛒 Keranjang Belanja</h2>
+
+<div id="data"></div>
+
+<div class="btn-area" id="buttonArea"></div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("keranjang")) || [];
+    let container = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        container = `<div class="empty">Keranjang masih kosong</div>`;
+    } else {
+
+        container += `
+        <table>
+            <tr>
+                <th>Produk</th>
+                <th>Harga</th>
+            </tr>`;
+
+        cart.forEach(item => {
+            container += `
+            <tr>
+                <td>${item.produk}</td>
+                <td>Rp ${item.harga.toLocaleString()}</td>
+            </tr>`;
+            total += item.harga;
+        });
+
+        container += `</table>`;
+        container += `<div class="total">Total: Rp ${total.toLocaleString()}</div>`;
+
+        // tombol whatsapp
+        document.getElementById("buttonArea").innerHTML = `
+            <button class="btn-wa" onclick="pesanWA()">
+                📩 Pesan Langsung via WhatsApp
+            </button>
+        `;
+    }
+
+    document.getElementById("data").innerHTML = container;
+
+    // ======== FUNGSI PESAN WHATSAPP ========
+    function pesanWA() {
+
+        let phone = "6281234567890"; // 👉 ganti nomor WA kamu (format 62)
+
+        let teks = "*Pesanan Saya:*\n";
+
+        cart.forEach(item => {
+            teks += "- " + item.produk + " (Rp " + item.harga.toLocaleString() + ")\n";
+        });
+
+        teks += "\n*Total:* Rp " + total.toLocaleString();
+        teks += "\n\nMohon konfirmasi pesanan 🙏";
+
+        let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(teks);
+
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>
+</html>

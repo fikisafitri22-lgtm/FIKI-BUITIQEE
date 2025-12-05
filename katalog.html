@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Katalog Produk</title>
+
+    <style>
+        :root {
+            --bg-soft: #F5E9DC;
+            --card-bg: #FFFFFF;
+            --card-hover: #F0E3D4;
+            --text-main: #5A4633;
+            --border-soft: #D7C7B7;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: linear-gradient(to bottom, #FFFFFF, var(--bg-soft));
+            color: var(--text-main);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        /* --- GRID 3 KOLOM --- */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            text-align: center;
+            padding: 18px;
+            border-radius: 15px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        /* hover Halus — tidak bergerak terlalu jauh */
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.20);
+            background-color: var(--card-hover);
+        }
+
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #8C6C4A;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--text-main);
+            color: white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            background-color: #8C6C4A;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Katalog Produk</h2>
+
+    <div class="container">
+
+        <!-- PRODUK 1 -->
+        <div class="card">
+            <img src="C:\Users\FIKI SAFITRI\Downloads\baju coklat.jpg">
+            <p class="title">Baju Rajut</p>
+            <p>Ukuran: L</p>
+            <p>Warna: Coklat</p>
+            <p class="price">Rp 350.000</p>
+            <button onclick="addCart('Baju Rajut', 350000)">Tambah ke Keranjang</button>
+        </div>
+
+        <!-- PRODUK 2 -->
+        <div class="card">
+            <img src="C:\Users\FIKI SAFITRI\Downloads\kemeja.jpg">
+            <p class="title">Kemeja</p>
+            <p>Ukuran: M</p>
+            <p>Warna: Gray</p>
+            <p class="price">Rp 455.000</p>
+            <button onclick="addCart('Kemeja', 455000)">Tambah ke Keranjang</button>
+        </div>
+
+        <!-- PRODUK 3 -->
+        <div class="card">
+            <img src="C:\Users\FIKI SAFITRI\Downloads\Sweater.jpg">
+            <p class="title">Sweater</p>
+            <p>Ukuran: L</p>
+            <p>Warna: navy blue</p>
+            <p class="price">Rp 435.000</p>
+            <button onclick="addCart('Sweater', 435000)">Tambah ke Keranjang</button>
+        </div>
+
+        <!-- PRODUK 4 -->
+        <div class="card">
+            <img src="C:\Users\FIKI SAFITRI\Downloads\BLOUSE WANITA.jpg">
+            <p class="title">BLOUSE WANITA</p>
+            <p>Ukuran: M</p>
+            <p>Warna: -</p>
+            <p class="price">Rp 243.000</p>
+            <button onclick="addCart('BLOUSE WANITA', 243000)">Tambah ke Keranjang</button>
+        </div>
+
+        <!-- PRODUK 5 -->
+        <div class="card">
+            <img src="C:\Users\FIKI SAFITRI\Downloads\Celana Cutbray.webp">
+            <p class="title">Celana Cutbray</p>
+            <p>Ukuran: 38</p>
+            <p>Warna: Biru</p>
+            <p class="price">Rp 420.000</p>
+            <button onclick="addCart('Celana Cutbray', 420000)">Tambah ke Keranjang</button>
+        </div>
+
+        <!-- PRODUK 6 -->
+        <div class="card">
+            <img src="C:\Users\FIKI SAFITRI\Downloads\CELANA PANJANG KULOT.webp">
+            <p class="title">Celana Kulot Panjang</p>
+            <p>Ukuran: L</p>
+            <p>Warna: Cream</p>
+            <p class="price">Rp 690.000</p>
+            <button onclick="addCart('Celana Kulot Panjang', 690000)">Tambah ke Keranjang</button>
+        </div>
+
+    </div>
+
+    <script>
+        function addCart(nama, harga) {
+            let cart = JSON.parse(localStorage.getItem("keranjang")) || [];
+            cart.push({ produk: nama, harga: harga });
+            localStorage.setItem("keranjang", JSON.stringify(cart));
+
+            alert(nama + " berhasil ditambahkan ke keranjang!");
+            parent.frames["fkanan"].location.href = "keranjang.html";
+        }
+    </script>
+
+</body>
+</html>

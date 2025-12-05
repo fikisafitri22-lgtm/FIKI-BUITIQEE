@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar Member</title>
+    <style>
+        :root {
+            --bg-soft: #F6EBDC;
+            --white: #FFFFFF;
+            --brown-text: #6A4E35;
+            --caramel: #C9A27A;
+            --border: #D5C4B4;
+            --input-bg: #FBF7F3;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, var(--white), var(--bg-soft));
+            margin: 0;
+            padding: 40px 0;
+            min-height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 440px;
+            background: var(--white);
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            border: 1px solid #EFE3D7;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--brown-text);
+            letter-spacing: 0.5px;
+        }
+
+        label {
+            font-weight: bold;
+            color: var(--brown-text);
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            background: var(--input-bg);
+            outline: none;
+            transition: .25s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--caramel);
+            box-shadow: 0 0 6px rgba(156,108,62,0.35);
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background: var(--caramel);
+            color: white;
+            transition: .3s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #b78c63;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Form Daftar Member</h2>
+
+        <form>
+            <label>Nama:</label>
+            <input type="text" name="nama" placeholder="Masukkan nama lengkap" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="Masukkan email aktif" required>
+
+            <label>Alamat:</label>
+            <textarea name="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+
+            <label>Jenis Kelamin:</label>
+            <select name="jk">
+                <option value="Laki-Laki">Laki-Laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+
+            <label>Tanggal Lahir:</label>
+            <input type="date" name="tanggal_lahir">
+
+            <label>Nomor HP:</label>
+            <input type="text" name="hp" placeholder="Contoh: 08123456789" required>
+
+            <button type="button" onclick="daftar()">DAFTAR</button>
+        </form>
+    </div>
+
+<script>
+function daftar() {
+    alert("Pendaftaran berhasil!");
+}
+</script>
+
+</body>
+</html>

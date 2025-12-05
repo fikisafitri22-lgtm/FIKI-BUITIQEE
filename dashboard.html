@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login Chat Customer</title>
+<style>
+    body {
+        background: #f4e9dc; 
+        font-family: Arial, sans-serif;
+    }
+    .container {
+        width: 350px;
+        margin: 80px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+        color: #6b4f3a;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #cbb9a5;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #c79f73;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    .register {
+        text-align: center;
+        margin-top: 10px;
+        color: #6b4f3a;
+    }
+    .register a {
+        text-decoration: none;
+        font-weight: bold;
+        color: #b37d4f;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Masuk Akun</h2>
+
+    <input id="user" type="text" placeholder="Nomor / Email">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">LOGIN</button>
+
+    <div class="register">
+        Belum punya akun? <a href="register.html">Daftar Baru</a>
+    </div>
+</div>
+
+<script>
+function login(){
+    const user = document.getElementById("user").value;
+    const pass = document.getElementById("pass").value;
+
+    // SIMULASI DATA USER
+    let akunTerdaftar = {
+        username: "admin",
+        password: "12345"
+    };
+
+    // CEK LOGIN
+    if(user === akunTerdaftar.username && pass === akunTerdaftar.password){
+        alert("Login berhasil!");
+        window.location.href = "chat.html"; // pindah ke halaman chat
+    } else {
+        alert("Akun tidak ditemukan! Silahkan buat akun dulu.");
+        window.location.href = "register.html"; // redirect ke register
+    }
+}
+</script>
+
+</body>
+</html>
